@@ -46,5 +46,5 @@ test_that("mmib_model works with the `lavaan` engine", {
   suppressWarnings(fit_comp <- lavaan::sem(mod, data = mtcars, std.lv = TRUE))
 
 
-  expect_true(fit@test$standard$stat == fit_comp@test$standard$stat)
+  expect_true(lavaan::lavInspect(fit, "test")$standard$stat == lavaan::lavInspect(fit_comp, "test")$standard$stat)
 })
